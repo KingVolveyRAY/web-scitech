@@ -57,6 +57,9 @@ export default function Home() {
   return (
     <>
       <a className="skip-link" href="#main">Lewati ke konten</a>
+      <a className="school-banner" href="#sekolah">
+        Bawa program STEM ke sekolah Anda <ArrowRight size={14} />
+      </a>
       <header className="site-header">
         <div className="shell nav">
           <Brand />
@@ -77,37 +80,32 @@ export default function Home() {
               <p className="hero-intro">Di SciTech Academy, anak belajar merakit robot, membuat game, dan mengembangkan proyek IoT lewat kelas berjenjang.</p>
               <div className="hero-actions">
                 <a className="button button-primary" href="#pendaftaran">Daftar trial gratis <ArrowRight size={18} /></a>
-                <a className="button button-quiet" href="#program">Lihat program <ArrowDown size={16} /></a>
+                <a className="button button-text" href="#program">Lihat program <ArrowDown size={16} /></a>
               </div>
             </div>
             <figure className="hero-figure">
               <div className="hero-art">
-                <Image src="/scitech/robotics-hero.webp" alt="Ilustrasi tangan siswa merakit rover robotik di meja kerja" fill sizes="(max-width: 800px) 95vw, 48vw" preload />
+                <Image src="/scitech/robotics-hero.webp" alt="Ilustrasi tangan siswa merakit rover robotik di meja kerja" fill sizes="(max-width: 1080px) 90vw, 1000px" preload />
               </div>
               <figcaption>Ilustrasi proyek robotik</figcaption>
             </figure>
           </div>
         </section>
 
-        <section className="shell features" aria-label="Cara belajar di SciTech Academy">
-          {features.map(({ icon: Icon, title, text }) => (
-            <div className="feature" key={title}>
-              <Icon size={24} strokeWidth={1.6} />
-              <div><h2>{title}</h2><p>{text}</p></div>
+        <section className="section learning-section" aria-labelledby="learning-title">
+          <div className="shell learning">
+            <div className="learning-intro">
+              <h2 id="learning-title">Dari merakit hingga berlomba.</h2>
+              <p>Setiap kelas memberi anak kesempatan mencoba sendiri, mengembangkan ide, dan melihat hasilnya.</p>
             </div>
-          ))}
-        </section>
-
-        <section className="section programs-section" id="program" aria-labelledby="program-title">
-          <div className="shell">
-            <div className="section-heading">
-              <div>
-                <p className="eyebrow section-label"><span /> Kurikulum berjenjang</p>
-                <h2 id="program-title">Pilihan program belajar.</h2>
-              </div>
-              <p>Dari konstruksi dasar hingga AI dan kompetisi. Temukan kelas sesuai usia dan minat anak.</p>
-            </div>
-            <ProgramDirectory />
+            <ul className="features">
+              {features.map(({ icon: Icon, title, text }) => (
+                <li className="feature" key={title}>
+                  <Icon size={24} strokeWidth={1.6} />
+                  <div><h3>{title}</h3><p>{text}</p></div>
+                </li>
+              ))}
+            </ul>
           </div>
         </section>
 
@@ -125,6 +123,19 @@ export default function Home() {
             <ol className="school-steps" aria-label="Alur kerja sama">
               {["Asesmen", "Demo dan MoU", "Implementasi", "Laporan"].map((step) => <li key={step}>{step}</li>)}
             </ol>
+          </div>
+        </section>
+
+        <section className="section programs-section" id="program" aria-labelledby="program-title">
+          <div className="shell">
+            <div className="section-heading">
+              <div>
+                <p className="eyebrow section-label"><span /> Kurikulum berjenjang</p>
+                <h2 id="program-title">Pilihan program belajar.</h2>
+              </div>
+              <p>Dari konstruksi dasar hingga AI dan kompetisi. Temukan kelas sesuai usia dan minat anak.</p>
+            </div>
+            <ProgramDirectory />
           </div>
         </section>
 
