@@ -2,17 +2,8 @@ import Image from "next/image";
 import { ArrowDown, ArrowRight, ArrowUpRight, CircuitBoard, Route, Trophy } from "lucide-react";
 import { ProgramDirectory } from "../components/program-directory";
 import { InterestForm } from "../components/interest-form";
-import { MobileNavigation } from "../components/mobile-navigation";
-
-const source = "https://scitech-academy.my.id";
-const contact = "https://wa.me/6287877955526";
-
-const navigation = [
-  { href: "#program", label: "Program" },
-  { href: "#sekolah", label: "Kerja Sama Sekolah" },
-  { href: "#portofolio", label: "Prestasi" },
-  { href: `${source}/gallery`, label: "Galeri" },
-];
+import { SiteNavigation } from "../components/site-navigation";
+import { contact, schoolPresentation, source } from "../lib/site-navigation";
 
 const features = [
   { icon: CircuitBoard, title: "Belajar berbasis proyek", text: "Rakit robot, buat game, dan rancang perangkat IoT dari dasar hingga mahir." },
@@ -63,11 +54,7 @@ export default function Home() {
       <header className="site-header">
         <div className="shell nav">
           <Brand />
-          <nav className="desktop-nav" aria-label="Navigasi utama">
-            {navigation.map(({ href, label }) => <a key={href} href={href}>{label}</a>)}
-          </nav>
-          <a href="#pendaftaran" className="button button-small header-cta">Daftar trial gratis <ArrowUpRight size={15} /></a>
-          <MobileNavigation links={navigation} />
+          <SiteNavigation />
         </div>
       </header>
 
@@ -92,7 +79,7 @@ export default function Home() {
           </div>
         </section>
 
-        <section className="section learning-section" aria-labelledby="learning-title">
+        <section className="section learning-section" id="cara-belajar" aria-labelledby="learning-title">
           <div className="shell learning">
             <div className="learning-intro">
               <h2 id="learning-title">Dari merakit hingga berlomba.</h2>
@@ -115,12 +102,12 @@ export default function Home() {
               <p className="eyebrow section-label"><span /> Untuk sekolah dan yayasan</p>
               <h2 id="school-title">Bawa STEM<br />ke sekolah Anda.</h2>
               <p>Program robotik dan STEM untuk kegiatan intrakurikuler dan ekstrakurikuler.</p>
-              <a href={`${contact}?text=Halo%20SciTech%2C%20sekolah%20kami%20tertarik%20bekerja%20sama.`} className="button button-light">Jadwalkan presentasi <ArrowUpRight size={17} /></a>
+              <a href={schoolPresentation} className="button button-light">Jadwalkan presentasi <ArrowUpRight size={17} /></a>
             </div>
             <ul className="school-benefits">
               {partnerships.map(({ title, text }) => <li key={title}><h3>{title}</h3><p>{text}</p></li>)}
             </ul>
-            <ol className="school-steps" aria-label="Alur kerja sama">
+            <ol className="school-steps" id="alur-kerja-sama" aria-label="Alur kerja sama">
               {["Asesmen", "Demo dan MoU", "Implementasi", "Laporan"].map((step) => <li key={step}>{step}</li>)}
             </ol>
           </div>
@@ -161,7 +148,7 @@ export default function Home() {
           </div>
         </section>
 
-        <section className="section testimonials-section" aria-labelledby="testimonials-title">
+        <section className="section testimonials-section" id="testimoni" aria-labelledby="testimonials-title">
           <div className="shell">
             <div className="section-heading">
               <h2 id="testimonials-title">Cerita orang tua dan sekolah.</h2>

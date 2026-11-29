@@ -16,6 +16,10 @@ type Program = {
 
 const roboticsDuration = "16 pertemuan · 90 menit per sesi";
 
+export function programAnchor(id: string) {
+  return `kelas-${id}`;
+}
+
 export const programs: readonly Program[] = [
   {
     id: "beginner",
