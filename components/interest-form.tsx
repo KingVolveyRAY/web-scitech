@@ -54,8 +54,8 @@ export function InterestForm() {
 
   return (
     <form className="interest-form" onSubmit={submit} aria-busy={status.kind === "sending"}>
-      <label htmlFor="name">Nama</label>
-      <input id="name" name="name" autoComplete="name" placeholder="Nama kamu" required minLength={2} maxLength={100} />
+      <label htmlFor="name">Nama orang tua / wali</label>
+      <input id="name" name="name" autoComplete="name" placeholder="Nama lengkap" required minLength={2} maxLength={100} />
       <label htmlFor="email">Email</label>
       <input id="email" name="email" type="email" autoComplete="email" placeholder="kamu@contoh.com" required maxLength={254} />
       <label htmlFor="interest-program">Program yang diminati</label>
@@ -63,7 +63,7 @@ export function InterestForm() {
         <option value="" disabled>Pilih program</option>
         {programs.map((item) => <option value={item.id} key={item.id}>{item.title}</option>)}
       </select>
-      <p className="form-note">Email kamu digunakan untuk tindak lanjut informasi program yang dipilih.</p>
+      <p className="form-note">Email digunakan untuk tindak lanjut pendaftaran dan informasi program pilihan.</p>
       <button className="button button-primary" type="submit" disabled={status.kind === "sending"}>
         {status.kind === "sending" ? "Mengirim…" : "Kirim minat"} <ArrowRight size={18} />
       </button>

@@ -25,4 +25,4 @@ Skema awal ada di `db/001_program_interests.sql`. Migrasi dapat dijalankan kemba
 
 Import repositori sebagai proyek Next.js. Build pertama bisa berjalan tanpa variabel rahasia. Setelah database tersedia, jalankan migrasi dan tambahkan `DATABASE_URL` sebagai variabel server untuk target Production, lalu buat deployment baru agar fungsi Production memakai nilai itu. Jangan gunakan awalan `NEXT_PUBLIC_` untuk connection string.
 
-Konten program awal disiapkan sebagai draf. Tinjau `lib/programs.ts` dan `app/page.tsx` saat salinan resmi SciTech Academy tersedia.
+Katalog kelas, kerja sama sekolah, prestasi, dan kontak bersumber dari [SciTech Academy](https://scitech-academy.my.id/). Katalog dikelola di `lib/programs.ts`. Foto program dan logo berasal dari situs SciTech Academy. Gambar rover pada hero adalah ilustrasi.
