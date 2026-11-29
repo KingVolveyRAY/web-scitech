@@ -1,8 +1,8 @@
 import Image from "next/image";
+import Link from "next/link";
 import { ArrowDown, ArrowRight, ArrowUpRight, CircuitBoard, Route, Trophy } from "lucide-react";
 import { ProgramDirectory } from "../components/program-directory";
 import { InterestForm } from "../components/interest-form";
-import { SiteNavigation } from "../components/site-navigation";
 import { contact, schoolPresentation, source } from "../lib/site-navigation";
 
 const features = [
@@ -35,184 +35,137 @@ const faq = [
   { question: "Bagaimana cara mencoba kelas?", answer: "Isi formulir minat trial atau hubungi WhatsApp SciTech Academy untuk konsultasi program dan jadwal." },
 ];
 
-function Brand() {
-  return (
-    <a className="brand" href="#beranda" aria-label="SciTech Academy, kembali ke beranda">
-      <Image src="/scitech/logo.webp" width={34} height={38} alt="" />
-      <span>SciTech<span className="brand-suffix"> Academy</span></span>
-    </a>
-  );
-}
-
 export default function Home() {
   return (
-    <>
-      <a className="skip-link" href="#main">Lewati ke konten</a>
-      <a className="school-banner" href="#sekolah">
-        Bawa program STEM ke sekolah Anda <ArrowRight size={14} />
-      </a>
-      <header className="site-header">
-        <div className="shell nav">
-          <Brand />
-          <SiteNavigation />
+    <main id="main">
+      <section className="hero" aria-labelledby="hero-title">
+        <div className="shell hero-inner">
+          <div className="hero-content">
+            <p className="eyebrow section-label"><span /> Robotik, Coding &amp; STEM</p>
+            <h1 id="hero-title">Siapkan anak jadi <em>juara teknologi.</em></h1>
+            <p className="hero-intro">Di SciTech Academy, anak belajar merakit robot, membuat game, dan mengembangkan proyek IoT lewat kelas berjenjang.</p>
+            <div className="hero-actions">
+              <a className="button button-primary" href="#pendaftaran">Daftar trial gratis <ArrowRight size={18} /></a>
+              <a className="button button-text" href="#program">Lihat program <ArrowDown size={16} /></a>
+            </div>
+          </div>
+          <figure className="hero-figure">
+            <div className="hero-art">
+              <Image src="/scitech/robotics-hero.webp" alt="Ilustrasi tangan siswa merakit rover robotik di meja kerja" fill sizes="(max-width: 1080px) 90vw, 1000px" preload />
+            </div>
+            <figcaption>Ilustrasi proyek robotik</figcaption>
+          </figure>
         </div>
-      </header>
+      </section>
 
-      <main id="main">
-        <section className="hero" aria-labelledby="hero-title">
-          <div className="shell hero-inner">
-            <div className="hero-content">
-              <p className="eyebrow section-label"><span /> Robotik, Coding &amp; STEM</p>
-              <h1 id="hero-title">Siapkan anak jadi <em>juara teknologi.</em></h1>
-              <p className="hero-intro">Di SciTech Academy, anak belajar merakit robot, membuat game, dan mengembangkan proyek IoT lewat kelas berjenjang.</p>
-              <div className="hero-actions">
-                <a className="button button-primary" href="#pendaftaran">Daftar trial gratis <ArrowRight size={18} /></a>
-                <a className="button button-text" href="#program">Lihat program <ArrowDown size={16} /></a>
-              </div>
-            </div>
-            <figure className="hero-figure">
-              <div className="hero-art">
-                <Image src="/scitech/robotics-hero.webp" alt="Ilustrasi tangan siswa merakit rover robotik di meja kerja" fill sizes="(max-width: 1080px) 90vw, 1000px" preload />
-              </div>
-              <figcaption>Ilustrasi proyek robotik</figcaption>
-            </figure>
+      <section className="section learning-section" id="cara-belajar" aria-labelledby="learning-title">
+        <div className="shell learning">
+          <div className="learning-intro">
+            <h2 id="learning-title">Dari merakit hingga berlomba.</h2>
+            <p>Setiap kelas memberi anak kesempatan mencoba sendiri, mengembangkan ide, dan melihat hasilnya.</p>
           </div>
-        </section>
+          <ul className="features">
+            {features.map(({ icon: Icon, title, text }) => (
+              <li className="feature" key={title}>
+                <Icon size={24} strokeWidth={1.6} />
+                <div><h3>{title}</h3><p>{text}</p></div>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
 
-        <section className="section learning-section" id="cara-belajar" aria-labelledby="learning-title">
-          <div className="shell learning">
-            <div className="learning-intro">
-              <h2 id="learning-title">Dari merakit hingga berlomba.</h2>
-              <p>Setiap kelas memberi anak kesempatan mencoba sendiri, mengembangkan ide, dan melihat hasilnya.</p>
-            </div>
-            <ul className="features">
-              {features.map(({ icon: Icon, title, text }) => (
-                <li className="feature" key={title}>
-                  <Icon size={24} strokeWidth={1.6} />
-                  <div><h3>{title}</h3><p>{text}</p></div>
-                </li>
-              ))}
-            </ul>
+      <section className="section school-section" id="sekolah" aria-labelledby="school-title">
+        <div className="shell school-panel">
+          <div className="school-content">
+            <p className="eyebrow section-label"><span /> Untuk sekolah dan yayasan</p>
+            <h2 id="school-title">Bawa STEM<br />ke sekolah Anda.</h2>
+            <p>Program robotik dan STEM untuk kegiatan intrakurikuler dan ekstrakurikuler.</p>
+            <a href={schoolPresentation} className="button button-light">Jadwalkan presentasi <ArrowUpRight size={17} /></a>
           </div>
-        </section>
+          <ul className="school-benefits">
+            {partnerships.map(({ title, text }) => <li key={title}><h3>{title}</h3><p>{text}</p></li>)}
+          </ul>
+          <ol className="school-steps" id="alur-kerja-sama" aria-label="Alur kerja sama">
+            {["Asesmen", "Demo dan MoU", "Implementasi", "Laporan"].map((step) => <li key={step}>{step}</li>)}
+          </ol>
+        </div>
+      </section>
 
-        <section className="section school-section" id="sekolah" aria-labelledby="school-title">
-          <div className="shell school-panel">
-            <div className="school-content">
-              <p className="eyebrow section-label"><span /> Untuk sekolah dan yayasan</p>
-              <h2 id="school-title">Bawa STEM<br />ke sekolah Anda.</h2>
-              <p>Program robotik dan STEM untuk kegiatan intrakurikuler dan ekstrakurikuler.</p>
-              <a href={schoolPresentation} className="button button-light">Jadwalkan presentasi <ArrowUpRight size={17} /></a>
-            </div>
-            <ul className="school-benefits">
-              {partnerships.map(({ title, text }) => <li key={title}><h3>{title}</h3><p>{text}</p></li>)}
-            </ul>
-            <ol className="school-steps" id="alur-kerja-sama" aria-label="Alur kerja sama">
-              {["Asesmen", "Demo dan MoU", "Implementasi", "Laporan"].map((step) => <li key={step}>{step}</li>)}
-            </ol>
-          </div>
-        </section>
-
-        <section className="section programs-section" id="program" aria-labelledby="program-title">
-          <div className="shell">
-            <div className="section-heading">
-              <div>
-                <p className="eyebrow section-label"><span /> Kurikulum berjenjang</p>
-                <h2 id="program-title">Pilihan program belajar.</h2>
-              </div>
-              <p>Dari konstruksi dasar hingga AI dan kompetisi. Temukan kelas sesuai usia dan minat anak.</p>
-            </div>
-            <ProgramDirectory />
-          </div>
-        </section>
-
-        <section className="section achievements-section" id="portofolio" aria-labelledby="award-title">
-          <div className="shell">
-            <div className="section-heading">
-              <div>
-                <p className="eyebrow section-label"><span /> Prestasi siswa</p>
-                <h2 id="award-title">Portofolio juara.</h2>
-              </div>
-              <a className="text-link" href={`${source}/gallery`}>Lihat galeri kegiatan <ArrowUpRight size={17} /></a>
-            </div>
-            <div className="awards">
-              {awards.map(({ rank, title, event }) => (
-                <article key={title}>
-                  <Trophy size={23} strokeWidth={1.65} />
-                  <p className="eyebrow">{rank}</p>
-                  <h3>{title}</h3>
-                  <p>{event}</p>
-                </article>
-              ))}
-            </div>
-          </div>
-        </section>
-
-        <section className="section testimonials-section" id="testimoni" aria-labelledby="testimonials-title">
-          <div className="shell">
-            <div className="section-heading">
-              <h2 id="testimonials-title">Cerita orang tua dan sekolah.</h2>
-            </div>
-            <div className="testimonials">
-              {testimonials.map(({ name, role, quote }) => (
-                <figure key={name}>
-                  <blockquote>“{quote}”</blockquote>
-                  <figcaption><strong>{name}</strong><span>{role}</span></figcaption>
-                </figure>
-              ))}
-            </div>
-          </div>
-        </section>
-
-        <section className="section signup-section" id="pendaftaran" aria-labelledby="signup-title">
-          <div className="shell signup">
-            <div>
-              <p className="eyebrow section-label"><span /> Trial gratis</p>
-              <h2 id="signup-title">Coba kelas pertama.</h2>
-              <p>Sampaikan minat dan pilih program untuk anak. Untuk konsultasi atau tanya jadwal, hubungi tim SciTech.</p>
-              <a className="button button-quiet" href={`${contact}?text=Halo%20Scitech%2C%20saya%20ingin%20daftar%20trial%20class`}>Hubungi WhatsApp <ArrowUpRight size={17} /></a>
-            </div>
-            <InterestForm />
-          </div>
-        </section>
-
-        <section className="section faq-section" id="faq" aria-labelledby="faq-title">
-          <div className="shell faq">
-            <h2 id="faq-title">Pertanyaan yang sering diajukan.</h2>
-            <div>
-              {faq.map(({ question, answer }) => (
-                <details key={question}><summary>{question}<span aria-hidden="true">+</span></summary><p>{answer}</p></details>
-              ))}
-            </div>
-          </div>
-        </section>
-      </main>
-      <footer className="site-footer">
+      <section className="section programs-section" id="program" aria-labelledby="program-title">
         <div className="shell">
-          <div className="footer-inner">
-            <div className="footer-brand">
-              <Brand />
-              <p>Program robotik, coding, dan STEM untuk anak dan remaja.</p>
+          <div className="section-heading">
+            <div>
+              <p className="eyebrow section-label"><span /> Kurikulum berjenjang</p>
+              <h2 id="program-title">Pilihan program belajar.</h2>
             </div>
-            <nav aria-label="Navigasi footer">
-              <a href="#program">Program</a>
-              <a href="#sekolah">Kerja sama sekolah</a>
-              <a href={`${source}/learning`}>Learning Path</a>
-              <a href={`${source}/chat`}>AI Assist</a>
-            </nav>
-            <address>
-              <a href={contact}>0878-7795-5526</a>
-              <a href="mailto:scitechacademy.id@gmail.com">scitechacademy.id@gmail.com</a>
-              <a href="https://www.instagram.com/scitech_id/">Instagram <ArrowUpRight size={14} /></a>
-              <span>Jl. Casa Arjuna No. 12, Blok C3, Pd. Benda, Pamulang, Tangerang Selatan, Banten 15413</span>
-            </address>
+            <p>Dari konstruksi dasar hingga AI dan kompetisi. Temukan kelas sesuai usia dan minat anak.</p>
           </div>
-          <div className="footer-bottom">
-            <p>© {new Date().getFullYear()} SciTech Academy Indonesia</p>
-            <a href="#beranda">Kembali ke atas <ArrowUpRight size={15} /></a>
+          <ProgramDirectory />
+        </div>
+      </section>
+
+      <section className="section achievements-section" id="portofolio" aria-labelledby="award-title">
+        <div className="shell">
+          <div className="section-heading">
+            <div>
+              <p className="eyebrow section-label"><span /> Prestasi siswa</p>
+              <h2 id="award-title">Portofolio juara.</h2>
+            </div>
+            <a className="text-link" href={`${source}/gallery`}>Lihat galeri kegiatan <ArrowUpRight size={17} /></a>
+          </div>
+          <div className="awards">
+            {awards.map(({ rank, title, event }) => (
+              <article key={title}>
+                <Trophy size={23} strokeWidth={1.65} />
+                <p className="eyebrow">{rank}</p>
+                <h3>{title}</h3>
+                <p>{event}</p>
+              </article>
+            ))}
           </div>
         </div>
-      </footer>
-    </>
+      </section>
+
+      <section className="section testimonials-section" id="testimoni" aria-labelledby="testimonials-title">
+        <div className="shell">
+          <div className="section-heading">
+            <h2 id="testimonials-title">Cerita orang tua dan sekolah.</h2>
+            <Link href="/cerita" className="text-link">Lihat cerita SciTech <ArrowRight size={17} /></Link>
+          </div>
+          <div className="testimonials">
+            {testimonials.map(({ name, role, quote }) => (
+              <figure key={name}>
+                <blockquote>“{quote}”</blockquote>
+                <figcaption><strong>{name}</strong><span>{role}</span></figcaption>
+              </figure>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="section signup-section" id="pendaftaran" aria-labelledby="signup-title">
+        <div className="shell signup">
+          <div>
+            <p className="eyebrow section-label"><span /> Trial gratis</p>
+            <h2 id="signup-title">Coba kelas pertama.</h2>
+            <p>Sampaikan minat dan pilih program untuk anak. Untuk konsultasi atau tanya jadwal, hubungi tim SciTech.</p>
+            <a className="button button-quiet" href={`${contact}?text=Halo%20Scitech%2C%20saya%20ingin%20daftar%20trial%20class`}>Hubungi WhatsApp <ArrowUpRight size={17} /></a>
+          </div>
+          <InterestForm />
+        </div>
+      </section>
+
+      <section className="section faq-section" id="faq" aria-labelledby="faq-title">
+        <div className="shell faq">
+          <h2 id="faq-title">Pertanyaan yang sering diajukan.</h2>
+          <div>
+            {faq.map(({ question, answer }) => (
+              <details key={question}><summary>{question}<span aria-hidden="true">+</span></summary><p>{answer}</p></details>
+            ))}
+          </div>
+        </div>
+      </section>
+    </main>
   );
 }

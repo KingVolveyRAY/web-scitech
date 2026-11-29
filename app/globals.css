@@ -79,8 +79,8 @@ section[id], #main, #alur-kerja-sama, .program-card { scroll-margin-top: 90px; }
   font-size: 13px;
   font-weight: 750;
 }
-.menu-trigger:hover, .menu-trigger[aria-expanded="true"] { color: var(--blue); }
-.menu-trigger[aria-expanded="true"] { border-bottom-color: var(--blue); }
+.menu-trigger:hover, .menu-trigger[aria-expanded="true"], .menu-trigger[aria-current="page"] { color: var(--blue); }
+.menu-trigger[aria-expanded="true"], .menu-trigger[aria-current="page"] { border-bottom-color: var(--blue); }
 .menu-trigger[aria-expanded="true"] svg, .mobile-nav-group[open] > summary svg { transform: rotate(180deg); }
 .menu-trigger:focus-visible { outline-offset: -3px; }
 .mega-panel {
@@ -327,7 +327,13 @@ summary::-webkit-details-marker { display: none; }
   .school-section { padding-block: 0 64px; }
   .testimonials-section { padding-top: 0; }
 }
-@media (max-width: 820px) {
+@media (min-width: 921px) and (max-width: 1120px) {
+  .nav { width: calc(100% - 44px); gap: 12px; }
+  .desktop-nav { gap: 3px; }
+  .menu-trigger { padding-inline: 5px; font-size: 12px; }
+  .header-cta { padding-inline: 11px; font-size: 11px; }
+}
+@media (max-width: 920px) {
   .nav { min-height: 64px; }
   .desktop-nav, .header-cta { display: none; }
   .mobile-nav { display: block; }
@@ -347,11 +353,15 @@ summary::-webkit-details-marker { display: none; }
     background: var(--surface);
     box-shadow: 0 12px 24px #2429441c;
   }
-  .mobile-nav-group { border-bottom: 1px solid var(--line); }
-  .mobile-nav-group > summary { display: flex; min-height: 45px; align-items: center; justify-content: space-between; gap: 9px; font-size: 14px; font-weight: 800; }
+  .mobile-nav-group, .mobile-story-link { border-bottom: 1px solid var(--line); }
+  .mobile-nav-group > summary, .mobile-story-link { display: flex; min-height: 45px; align-items: center; justify-content: space-between; gap: 9px; font-size: 14px; font-weight: 800; }
+  .mobile-story-link { padding-inline: 7px; }
+  .mobile-story-link[aria-current="page"] { color: var(--blue); }
   .mobile-nav-group .menu-groups { gap: 14px; padding: 5px 0 12px; }
   .mobile-feature-link { display: flex; align-items: center; gap: 7px; margin-bottom: 11px; padding: 7px; color: var(--blue); font-size: 13px; font-weight: 800; }
   .mobile-nav nav > .button { min-height: 43px; margin-top: 14px; }
+}
+@media (max-width: 820px) {
   .hero-content { max-width: 610px; }
   .hero h1 { font-size: clamp(50px, 8.7vw, 72px); }
   .hero-art { aspect-ratio: 2 / 1; }

@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { SiteFooter, SiteHeader } from "../components/site-shell";
 import "@fontsource-variable/manrope";
 import "@fontsource-variable/newsreader";
 import "@fontsource/ibm-plex-mono/500.css";
@@ -12,7 +13,11 @@ export const metadata: Metadata = {
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
     <html lang="id">
-      <body id="beranda">{children}</body>
+      <body id="beranda">
+        <SiteHeader />
+        {children}
+        <SiteFooter />
+      </body>
     </html>
   );
 }
